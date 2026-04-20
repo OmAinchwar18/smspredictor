@@ -4,14 +4,16 @@ import string
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
+import os
+st.write("Files in directory:", os.listdir())
 
-# Ensure stopwords are downloaded
+# Ensure stopwords are downloaded.
 try:
     nltk.data.find('corpora/stopwords')
 except LookupError:
     nltk.download('stopwords', quiet=True)
 
-# Load the vectorizer and model
+# Load the vectorizer and model.
 try:
     tfidf = pickle.load(open('vectorizer.pkl', 'rb'))
     model = pickle.load(open('model.pkl', 'rb'))
